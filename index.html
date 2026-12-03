@@ -12,16 +12,10 @@
 <body>
 
   <!-- CABECERA NAV -->
-  <header>
-    <a href="#" class="logo-brand">JE<span>.</span></a>
+  <header id="site-header">
+    <a href="#inicio" class="logo-brand">JE<span>.</span></a>
 
-    <!-- Control del Menú Responsivo (Checkbox + Label) -->
-    <input type="checkbox" id="menu-toggle" class="menu-checkbox">
-    <label for="menu-toggle" class="menu-btn" aria-label="Abrir menú">
-      <i class="fa-solid fa-bars"></i>
-    </label>
-
-    <nav>
+    <nav id="main-nav" aria-label="Navegación principal">
       <ul>
         <li><a href="#inicio" data-i18n="nav_home">Inicio</a></li>
         <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
@@ -31,14 +25,18 @@
     </nav>
 
     <div class="header-controls">
-      <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+      <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Idioma">
         <option value="es">ES</option>
         <option value="en">EN</option>
         <option value="fr">FR</option>
       </select>
 
-      <button onclick="toggleTheme()" class="theme-btn" aria-label="Cambiar Tema">
+      <button onclick="toggleTheme()" class="theme-btn" aria-label="Cambiar tema">
         <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <button id="menu-btn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <i class="fa-solid fa-bars"></i>
       </button>
     </div>
   </header>
@@ -100,8 +98,15 @@
           <div>
             <h3>Huaracheria Palo Alto</h3>
             <p data-i18n="p1_desc">Plataforma de E-Commerce</p>
+            <ul class="tech-tags" aria-label="Tecnologías">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>MySQL</li>
+            </ul>
           </div>
-          <a href="https://github.com" target="_blank" class="btn-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <!-- TODO: reemplaza el href por la URL exacta del repositorio de este proyecto -->
+          <a href="https://jjecheagaraysss.github.io/Huaracheria-Palo-Alto/" target="_blank" rel="noopener" class="btn-arrow" aria-label="Ver Huaracheria Palo Alto en GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
       </article>
 
@@ -111,8 +116,14 @@
           <div>
             <h3>AuraWear</h3>
             <p data-i18n="p2_desc">Plataforma de E-Commerce</p>
+            <ul class="tech-tags" aria-label="Tecnologías">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>MySQL</li>
+            </ul>
           </div>
-          <a href="https://github.com" target="_blank" class="btn-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <!-- TODO: reemplaza el href por la URL exacta del repositorio de este proyecto -->
+          <a href="https://jjecheagaraysss.github.io/AuraWear/" target="_blank" rel="noopener" class="btn-arrow" aria-label="Ver AuraWear en GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
       </article>
     </div>
@@ -136,15 +147,21 @@
     <p class="section-tag" data-i18n="tag_certs">Acreditaciones</p>
     <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 25px;" data-i18n="title_certs">Certificaciones Oficiales</h2>
     <div class="projects-grid">
-      <div class="project-card" style="padding: 25px;">
-        <i class="fa-solid fa-award" style="font-size: 2rem; color: var(--accent-green); margin-bottom: 15px;"></i>
+      <div class="project-card cert-card">
+        <i class="fa-solid fa-award cert-icon"></i>
         <h4>CCNA: Switching, Routing, and Wireless Essentials</h4>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Cisco Networking Academy • 2025</p>
+        <p class="cert-meta">Cisco Networking Academy • 2025</p>
+        <a href="documentos/certificaciones/CCNA-_Switching-_Routing-_and_Wireless_Essentials_certificate_2025030621-upsin-edu-mx_52711710-9908-4047-a3fe-3b2bbd182ef3.pdf" target="_blank" rel="noopener" class="btn-secondary cert-link">
+          <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn_cert">Ver certificado</span>
+        </a>
       </div>
-      <div class="project-card" style="padding: 25px;">
-        <i class="fa-solid fa-code" style="font-size: 2rem; color: var(--accent-green); margin-bottom: 15px;"></i>
+      <div class="project-card cert-card">
+        <i class="fa-solid fa-code cert-icon"></i>
         <h4>Curso Finder</h4>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Carlos Slim • 2025</p>
+        <p class="cert-meta">Carlos Slim • 2025</p>
+        <a href="documentos/certificaciones/cursofinder.pdf" target="_blank" rel="noopener" class="btn-secondary cert-link">
+          <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn_cert">Ver certificado</span>
+        </a>
       </div>
     </div>
   </section>
@@ -164,13 +181,13 @@
     </div>
 
     <div class="footer-socials">
-      <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
-      <a href="https://linkedin.com" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/jjecheagaraysss" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       <a href="mailto:jjecheagarays@gmail.com"><i class="fa-solid fa-envelope"></i></a>
     </div>
   </footer>
 
-  <!-- SCRIPT TRADUCCIÓN 3 IDIOMAS + MODO OSCURO + AUTO-CERRAR MENÚ -->
+  <!-- SCRIPT TRADUCCIÓN 3 IDIOMAS + MODO OSCURO + MENÚ RESPONSIVO -->
   <script>
     function toggleTheme() {
       document.body.classList.toggle('dark-mode');
@@ -197,6 +214,7 @@
         title_languages: "Idiomas:",
         tag_certs: "Acreditaciones",
         title_certs: "Certificaciones Oficiales",
+        btn_cert: "Ver certificado",
         footer_title: "Contáctame para hacer magia.",
         footer_email: "Correo electrónico:",
         footer_phone: "Contacto Telefónico:"
@@ -221,6 +239,7 @@
         title_languages: "Languages:",
         tag_certs: "Accreditations",
         title_certs: "Official Certifications",
+        btn_cert: "View certificate",
         footer_title: "Contact me to create magic.",
         footer_email: "Email address:",
         footer_phone: "Phone Contact:"
@@ -245,6 +264,7 @@
         title_languages: "Langues:",
         tag_certs: "Accréditations",
         title_certs: "Certifications Officielles",
+        btn_cert: "Voir le certificat",
         footer_title: "Contactez-moi pour faire de la magie.",
         footer_email: "Courriel électronique:",
         footer_phone: "Contact téléphonique:"
@@ -261,12 +281,22 @@
       });
     }
 
-    // Cierra el menú desplegable automáticamente cuando se presiona un enlace
-    document.querySelectorAll('nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('menu-toggle').checked = false;
-      });
-    });
+    // Menú responsivo (botón hamburguesa)
+    const siteHeader = document.getElementById('site-header');
+    const menuBtn = document.getElementById('menu-btn');
+
+    function setMenu(open) {
+      siteHeader.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    }
+
+    menuBtn.addEventListener('click', () => setMenu(!siteHeader.classList.contains('menu-open')));
+    document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 960) setMenu(false); });
   </script>
 </body>
 </html>

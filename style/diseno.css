@@ -9,6 +9,7 @@
   --accent-hover: #047857;
   --border-color: rgba(209, 250, 229, 0.9);
   --shadow-soft: 0 20px 40px -15px rgba(5, 150, 105, 0.15);
+  --header-bg: rgba(240, 253, 244, 0.98);
 }
 
 body.dark-mode {
@@ -20,6 +21,7 @@ body.dark-mode {
   --accent-hover: #34D399;
   --border-color: rgba(16, 185, 129, 0.25);
   --shadow-soft: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  --header-bg: rgba(2, 44, 34, 0.98);
 }
 
 * {
@@ -28,7 +30,13 @@ body.dark-mode {
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 body {
+  overflow-x: hidden;
   background-color: var(--bg-color);
   color: var(--text-main);
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -43,10 +51,13 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 8%;
+  gap: 16px;
+  padding: 14px 5%;
   position: sticky;
   top: 0;
   z-index: 100;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -65,7 +76,7 @@ header {
 nav ul {
   display: flex;
   list-style: none;
-  gap: 30px;
+  gap: 26px;
 }
 
 nav ul li a {
@@ -83,7 +94,8 @@ nav ul li a:hover {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .lang-select, .theme-btn {
@@ -102,10 +114,19 @@ nav ul li a:hover {
   color: var(--text-main);
 }
 
-/* Ocultar el checkbox y botón de menú en pantallas de escritorio */
-.menu-checkbox, 
+/* Botón hamburguesa: oculto en escritorio */
 .menu-btn {
   display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
 }
 
 .hero-container {
@@ -402,48 +423,90 @@ footer h3 {
   color: var(--accent-green);
 }
 
+/* Tecnologías de cada proyecto */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin-top: 10px;
+}
+
+.tech-tags li {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid var(--border-color);
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.btn-arrow {
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+/* Tarjetas de certificaciones */
+.cert-card {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cert-icon {
+  font-size: 2rem;
+  color: var(--accent-green);
+  margin-bottom: 15px;
+}
+
+.cert-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.cert-link {
+  margin-top: auto;
+  padding: 9px 18px;
+  font-size: 0.85rem;
+}
+
 /* ==========================================
-   MENÚ RESPONSIVO ADAPTADO A TU PALETA VERDE
+   RESPONSIVO
    ========================================== */
-@media (max-width: 868px) {
-  header {
-    flex-wrap: wrap;
-    padding: 15px 20px;
-  }
-
-  /* Mostrar botón de hamburguesa */
+@media (max-width: 960px) {
   .menu-btn {
-    display: block;
-    font-size: 1.4rem;
-    color: var(--text-main);
-    cursor: pointer;
-    padding: 6px 10px;
+    display: inline-flex;
   }
 
-  /* Ocultar navegación por defecto */
+  /* El menú es un panel desplegable debajo de la cabecera */
   nav {
     display: none;
-    width: 100%;
-    order: 3;
-    margin-top: 15px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 14px 5% 20px;
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
   }
 
-  /* Mostrar menú cuando se activa el checkbox */
-  .menu-checkbox:checked ~ nav {
+  header.menu-open nav {
     display: block;
   }
 
   nav ul {
-    display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 0;
+    gap: 10px;
   }
 
-  /* Tarjetas redondeadas que cambian dinámicamente según el tema (Claro/Oscuro) */
   nav ul li a {
     display: block;
-    width: 100%;
     padding: 14px 20px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -451,21 +514,17 @@ footer h3 {
     color: var(--text-main);
     font-size: 1rem;
     font-weight: 600;
-    text-decoration: none;
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
   }
 
   nav ul li a:hover {
     border-color: var(--accent-green);
-    transform: translateY(-2px);
   }
 
   .hero-container {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 40px;
+    margin-top: 30px;
   }
 
   .hero-bio {
@@ -474,5 +533,59 @@ footer h3 {
 
   .hero-buttons {
     justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .section-header h2 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  nav {
+    padding: 14px 16px 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.3rem;
+  }
+
+  .photo-card {
+    width: min(300px, 100%);
+    height: 380px;
+  }
+
+  .section-header h2 {
+    font-size: 1.7rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+
+  .tech-container {
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 16px 30px;
+  }
+
+  .footer-socials a:first-child {
+    margin-left: 0;
   }
 }
